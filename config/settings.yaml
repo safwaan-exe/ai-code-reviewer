@@ -1,0 +1,46 @@
+# config/settings.yaml
+# AI Code Reviewer Configuration
+
+app:
+  name: "AI Code Reviewer"
+  version: "1.0.0"
+  log_level: "INFO"
+  log_file: "logs/app.log"
+
+llm:
+  model: "gpt-4o"
+  temperature: 0.1
+  max_tokens: 4096
+  max_retries: 5
+  retry_delay: 2
+
+rag:
+  embedding_model: "all-MiniLM-L6-v2"
+  chunk_size: 512
+  chunk_overlap: 64
+  top_k: 5
+  vector_store: "faiss"          # faiss | chroma
+  persist_dir: ".vector_store"
+
+scoring:
+  base_score: 100
+  deductions:
+    LOW: 2
+    MEDIUM: 5
+    HIGH: 10
+  min_score: 0
+
+github:
+  per_page: 30
+  comment_tag: "<!-- ai-code-reviewer -->"
+
+supported_extensions:
+  - ".py"
+  - ".js"
+  - ".ts"
+  - ".java"
+  - ".go"
+  - ".rb"
+  - ".cpp"
+  - ".c"
+  - ".cs"
